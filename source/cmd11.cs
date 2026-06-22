@@ -4,7 +4,7 @@ using AlibreAddOn;
 using AlibreX;
 public class cmd11 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite commandSite;
+    private IADAddOnCommandSite commandSite = null!;
     private bool isOutOfDate = true;
     private long wireframeSegmentId = -1;
     public IADAddOnCommandSite CommandSite
@@ -19,8 +19,8 @@ public class cmd11 : IAlibreAddOnCommand
             throw new InvalidOperationException("HOOPS");
     }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnShowUI(long hWnd) { }
     public void OnComplete()
     {

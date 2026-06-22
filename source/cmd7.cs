@@ -4,7 +4,7 @@ using AlibreAddOn;
 using AlibreX;
 public class cmd7 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite commandSite;
+    private IADAddOnCommandSite commandSite = null!;
     private bool isOutOfDate = true;
     public IADAddOnCommandSite CommandSite
     {
@@ -19,8 +19,8 @@ public class cmd7 : IAlibreAddOnCommand
             throw new InvalidOperationException("");
     }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnShowUI(long hWnd) { }
     public void OnComplete()
     {
@@ -80,38 +80,47 @@ public class cmd7 : IAlibreAddOnCommand
     }
     bool IAlibreAddOnCommand.OnClick(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnClick(screenX, screenY, buttons);
+        return false;
     }
     bool IAlibreAddOnCommand.OnDoubleClick(int screenX, int screenY)
     {
-        throw new NotImplementedException();
+        OnDoubleClick(screenX, screenY);
+        return false;
     }
     bool IAlibreAddOnCommand.OnMouseDown(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseDown(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseMove(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseMove(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseUp(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseUp(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyDown(int keycode)
     {
-        throw new NotImplementedException();
+        OnKeyDown(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyUp(int keycode)
     {
-        throw new NotImplementedException();
+        OnKeyUp(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnEscape()
     {
-        throw new NotImplementedException();
+        OnEscape();
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseWheel(double delta)
     {
-        throw new NotImplementedException();
+        OnMouseWheel(delta);
+        return true;
     }
 }

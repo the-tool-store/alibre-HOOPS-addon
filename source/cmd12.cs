@@ -3,7 +3,7 @@ using AlibreAddOn;
 using AlibreX;
 public class cmd12 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite commandSite;
+    private IADAddOnCommandSite commandSite = null!;
     private bool isOutOfDate = true;
     private long wireframeSegmentId = -1;
     private int? selectedNode = null;
@@ -40,8 +40,8 @@ public class cmd12 : IAlibreAddOnCommand
             throw new InvalidOperationException("This command requires the modern rendering engine (HOOPS).");
     }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnShowUI(long hWnd) { }
     public void OnComplete()
     {
@@ -63,7 +63,6 @@ public class cmd12 : IAlibreAddOnCommand
     }
     public void OnTerminate()
     {
-        commandSite.Terminate();
     }
     public bool OnMouseWheel(double d) { return false; }
     public void On3DRender()

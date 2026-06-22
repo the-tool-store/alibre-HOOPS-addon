@@ -6,5 +6,5 @@
    <Menu text="HOOPS"/>
    <Description>Learning HOOPS visualize and On3DRender methods.</Description> 
    <Workspace type="Always"/>
-   <Property name="Identifier" value="alibre-HOOPS-addon"/>
+   <Property name="Identifier" value="{7C528FC1-3F9D-4659-A5E5-BCF13E05B466}"/>
 </AlibreDesignAddOn>

@@ -2,21 +2,21 @@ using System;
 using System.Windows.Forms;
 using AlibreAddOn;
 using AlibreX;
-public class cmd6 : IAlibreAddOnCommand
+public class cmd3 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite commandSite;
+    private IADAddOnCommandSite? commandSite;
     private bool isOutOfDate = true;
     private double triangleOffsetX = 0;
-    private Timer _timer;
+    private Timer? _timer;
     public IADAddOnCommandSite CommandSite
     {
-        get => commandSite;
+        get => commandSite!;
         set => commandSite = value;
     }
     public void putref_CommandSite(IADAddOnCommandSite pSite)
     {
         commandSite = pSite;
-        if (commandSite.LegacyRenderingEngine())
+        if (commandSite!.LegacyRenderingEngine())
             throw new InvalidOperationException("HOOPS");
     }
     public void OnShowUI(long hWnd)
@@ -25,33 +25,42 @@ public class cmd6 : IAlibreAddOnCommand
         _timer.Interval = 50;
         _timer.Tick += (_, __) =>
         {
-            triangleOffsetX += 1;
-            commandSite.InvalidateCanvas();
+            triangleOffsetX += 0.5;
+            commandSite!.InvalidateCanvas();
         };
         _timer.Start();
     }
     public void On3DRender()
     {
         if (!isOutOfDate) return;
-        var canvas = (IADAddOnCanvasDisplay)commandSite.Begin3DDisplay(false);
-        float[] verticesRaw = { -10, 0, 0, 10, 0, 0, 0, 10, 0 };
-        float[] normalsRaw = { 0, 0, 1, 0, 0, 1, 0, 0, 1 };
-        int[] indicesRaw = { 3, 0, 1, 2 };
-        double[] transformRaw = {
+        var canvas = (IADAddOnCanvasDisplay)commandSite!.Begin3DDisplay(false);
+        float[] vertices = { -10, 0, 0, 10, 0, 0, 0, 10, 0 };
+        float[] normals = { 0, 0, 1, 0, 0, 1, 0, 0, 1 };
+        int[] indices = { 3, 0, 1, 2 };
+        Array v = vertices, n = normals, i = indices;
+        double[] staticTransform = {
+            1, 0, 0,
+            0, 1, 0,
+            0, 0, 1,
+            -25, 0, 0
+        };
+        Array staticT = staticTransform;
+        long seg1 = canvas.AddSubSegment(0, "StaticTriangle");
+        canvas.SetSegmentTransform(seg1, true, ref staticT);
+        canvas.SetSegmentColor(seg1, 100, 100, 200, 255);
+        canvas.DrawMesh(seg1, ref v, ref n, ref i);
+        double[] movingTransform = {
             1, 0, 0,
             0, 1, 0,
             0, 0, 1,
             triangleOffsetX, 0, 0
         };
-        Array vertices = verticesRaw;
-        Array normals = normalsRaw;
-        Array indices = indicesRaw;
-        Array transform = transformRaw;
-        long segment = canvas.AddSubSegment(0, "TriangleSegment");
-        canvas.SetSegmentTransform(segment, true, ref transform);
-        canvas.SetSegmentColor(segment, 200, 100, 0, 255);
-        canvas.DrawMesh(segment, ref vertices, ref normals, ref indices);
-        commandSite.End3DDisplay();
+        Array moveT = movingTransform;
+        long seg2 = canvas.AddSubSegment(0, "MovingTriangle");
+        canvas.SetSegmentTransform(seg2, true, ref moveT);
+        canvas.SetSegmentColor(seg2, 200, 100, 0, 255);
+        canvas.DrawMesh(seg2, ref v, ref n, ref i);
+        commandSite!.End3DDisplay();
         isOutOfDate = false;
     }
     public void OnKeyDown(int key)
@@ -59,24 +68,24 @@ public class cmd6 : IAlibreAddOnCommand
         if (key == 39)
         {
             triangleOffsetX += 5;
-            commandSite.InvalidateCanvas();
+            commandSite!.InvalidateCanvas();
         }
     }
     public void OnComplete()
     {
         _timer?.Stop();
         isOutOfDate = true;
-        commandSite.InvalidateCanvas();
-        commandSite.Terminate(); 
+        commandSite!.InvalidateCanvas();
+        commandSite.Terminate();
     }
     public void OnEscape()
     {
         _timer?.Stop();
-        commandSite.Terminate();
+        commandSite!.Terminate();
     }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnRender(int _, int __, int ___, int ____, int _____) { }
     public void OnClick(int x, int y, ADDONMouseButtons b) { }
     public void OnDoubleClick(int x, int y) { }
@@ -90,38 +99,47 @@ public class cmd6 : IAlibreAddOnCommand
     public bool IsTwoWayToggle() => false;
     bool IAlibreAddOnCommand.OnClick(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnClick(screenX, screenY, buttons);
+        return false;
     }
     bool IAlibreAddOnCommand.OnDoubleClick(int screenX, int screenY)
     {
-        throw new NotImplementedException();
+        OnDoubleClick(screenX, screenY);
+        return false;
     }
     bool IAlibreAddOnCommand.OnMouseDown(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseDown(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseMove(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseMove(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseUp(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseUp(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyDown(int keycode)
     {
-        throw new NotImplementedException();
+        OnKeyDown(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyUp(int keycode)
     {
-        throw new NotImplementedException();
+        OnKeyUp(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnEscape()
     {
-        throw new NotImplementedException();
+        OnEscape();
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseWheel(double delta)
     {
-        throw new NotImplementedException();
+        OnMouseWheel(delta);
+        return true;
     }
 }

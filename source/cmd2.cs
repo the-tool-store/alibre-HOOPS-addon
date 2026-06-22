@@ -3,14 +3,13 @@ using System.Collections.Generic;
 using AlibreAddOn;
 public class cmd2 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite _site;
-    private bool _dirty = true;
+    private IADAddOnCommandSite? _site;
     private bool _meshBuilt = false;
     private long _meshSeg = -1;   
     private double _scale = 1.0;  
     public IADAddOnCommandSite CommandSite
     {
-        get => _site;
+        get => _site!;
         set => _site = value;
     }
     public void putref_CommandSite(IADAddOnCommandSite pSite)
@@ -22,16 +21,15 @@ public class cmd2 : IAlibreAddOnCommand
     }
     public void On3DRender()
     {
-        var canvas = (IADAddOnCanvasDisplay)_site.Begin3DDisplay(false);
+        var canvas = (IADAddOnCanvasDisplay)_site!.Begin3DDisplay(false);
         try
         {
             EnsureMesh(canvas);
         }
         finally
         {
-            _site.End3DDisplay();
+            _site!.End3DDisplay();
         }
-        _dirty = false;
     }
     private void EnsureMesh(IADAddOnCanvasDisplay canvas)
     {
@@ -92,7 +90,7 @@ public class cmd2 : IAlibreAddOnCommand
     public bool OnMouseWheel(double delta)
     {
         _scale *= delta > 0 ? 1.1 : 0.9;
-        var canvas = (IADAddOnCanvasDisplay)_site.Begin3DDisplay(false);
+        var canvas = (IADAddOnCanvasDisplay)_site!.Begin3DDisplay(false);
         try
         {
             Array m = new double[]
@@ -104,7 +102,7 @@ public class cmd2 : IAlibreAddOnCommand
             };
             canvas.SetSegmentTransform(_meshSeg, true, ref m);
         }
-        finally { _site.End3DDisplay(); }
+        finally { _site!.End3DDisplay(); }
         return true;
     }
     public bool OnMouseDown(int x, int y, ADDONMouseButtons b) => true;
@@ -117,24 +115,24 @@ public class cmd2 : IAlibreAddOnCommand
         if (key == 27) return OnEscape(); 
         if (key == 82)                     
         {
-            _meshBuilt = false; _dirty = true;
+            _meshBuilt = false;
         }
         return true;
     }
     public bool OnKeyUp(int key) => true;
     public bool OnEscape()
     {
-        _site.Override3DRender(false);
+        _site!.Override3DRender(false);
         _site.InvalidateCanvas();
         _site.Terminate();
         return true;
     }
-    public void OnComplete() { _dirty = true; }
-    public void OnSelectionChange() { _dirty = true; }
+    public void OnComplete() { }
+    public void OnSelectionChange() { }
     public void OnTerminate() { _site?.Override3DRender(false); }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnShowUI(long hWnd) { }
     public bool IsTwoWayToggle() => false;
     public void OnRender(int hDC, int x, int y, int w, int h) { }

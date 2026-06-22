@@ -2,12 +2,12 @@ using System;
 using System.Windows.Forms;
 using AlibreAddOn;
 using AlibreX;
-public class cmd3 : IAlibreAddOnCommand
+public class cmd4 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite commandSite;
+    private IADAddOnCommandSite commandSite = null!;
     private bool isOutOfDate = true;
     private double triangleOffsetX = 0;
-    private Timer _timer;
+    private Timer _timer = null!;
     public IADAddOnCommandSite CommandSite
     {
         get => commandSite;
@@ -22,10 +22,11 @@ public class cmd3 : IAlibreAddOnCommand
     public void OnShowUI(long hWnd)
     {
         _timer = new Timer();
-        _timer.Interval = 50;
+        _timer.Interval = 100;
         _timer.Tick += (_, __) =>
         {
             triangleOffsetX += 0.5;
+            isOutOfDate = true;
             commandSite.InvalidateCanvas();
         };
         _timer.Start();
@@ -42,34 +43,40 @@ public class cmd3 : IAlibreAddOnCommand
             1, 0, 0,
             0, 1, 0,
             0, 0, 1,
-            -25, 0, 0
+            -30, 0, 0
         };
-        Array staticT = staticTransform;
-        long seg1 = canvas.AddSubSegment(0, "StaticTriangle");
-        canvas.SetSegmentTransform(seg1, true, ref staticT);
-        canvas.SetSegmentColor(seg1, 100, 100, 200, 255);
-        canvas.DrawMesh(seg1, ref v, ref n, ref i);
+        Array t1 = staticTransform;
+        long s1 = canvas.AddSubSegment(0, "StaticTriangleSegment");
+        canvas.SetSegmentTransform(s1, true, ref t1);
+        canvas.SetSegmentColor(s1, 100, 100, 255, 255);
+        canvas.DrawMesh(s1, ref v, ref n, ref i);
         double[] movingTransform = {
             1, 0, 0,
             0, 1, 0,
             0, 0, 1,
             triangleOffsetX, 0, 0
         };
-        Array moveT = movingTransform;
-        long seg2 = canvas.AddSubSegment(0, "MovingTriangle");
-        canvas.SetSegmentTransform(seg2, true, ref moveT);
-        canvas.SetSegmentColor(seg2, 200, 100, 0, 255);
-        canvas.DrawMesh(seg2, ref v, ref n, ref i);
+        Array t2 = movingTransform;
+        long s2 = canvas.AddSubSegment(0, "DynamicTriangleSegment");
+        canvas.SetSegmentTransform(s2, true, ref t2);
+        canvas.SetSegmentColor(s2, 255, 100, 100, 255);
+        canvas.DrawMesh(s2, ref v, ref n, ref i);
         commandSite.End3DDisplay();
         isOutOfDate = false;
     }
     public void OnKeyDown(int key)
     {
-        if (key == 39)
+        if (key == 39) // VK_RIGHT
         {
             triangleOffsetX += 5;
+            isOutOfDate = true;
             commandSite.InvalidateCanvas();
         }
+    }
+    public void OnEscape()
+    {
+        _timer?.Stop();
+        commandSite.Terminate();
     }
     public void OnComplete()
     {
@@ -78,14 +85,9 @@ public class cmd3 : IAlibreAddOnCommand
         commandSite.InvalidateCanvas();
         commandSite.Terminate();
     }
-    public void OnEscape()
-    {
-        _timer?.Stop();
-        commandSite.Terminate();
-    }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnRender(int _, int __, int ___, int ____, int _____) { }
     public void OnClick(int x, int y, ADDONMouseButtons b) { }
     public void OnDoubleClick(int x, int y) { }
@@ -99,38 +101,47 @@ public class cmd3 : IAlibreAddOnCommand
     public bool IsTwoWayToggle() => false;
     bool IAlibreAddOnCommand.OnClick(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnClick(screenX, screenY, buttons);
+        return false;
     }
     bool IAlibreAddOnCommand.OnDoubleClick(int screenX, int screenY)
     {
-        throw new NotImplementedException();
+        OnDoubleClick(screenX, screenY);
+        return false;
     }
     bool IAlibreAddOnCommand.OnMouseDown(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseDown(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseMove(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseMove(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseUp(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        throw new NotImplementedException();
+        OnMouseUp(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyDown(int keycode)
     {
-        throw new NotImplementedException();
+        OnKeyDown(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyUp(int keycode)
     {
-        throw new NotImplementedException();
+        OnKeyUp(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnEscape()
     {
-        throw new NotImplementedException();
+        OnEscape();
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseWheel(double delta)
     {
-        throw new NotImplementedException();
+        OnMouseWheel(delta);
+        return true;
     }
 }

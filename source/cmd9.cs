@@ -4,21 +4,21 @@ using AlibreAddOn;
 using AlibreX;
 public class cmd9 : IAlibreAddOnCommand
 {
-    private IADAddOnCommandSite commandSite;
+    private IADAddOnCommandSite? commandSite;
     private bool isOutOfDate = true;
     private double triangleOffsetX = 0;
-    private Timer _timer;
+    private Timer? _timer;
     private long staticSegmentId = -1;
     private long dynamicSegmentId = -1;
     public IADAddOnCommandSite CommandSite
     {
-        get => commandSite;
+        get => commandSite!;
         set => commandSite = value;
     }
     public void putref_CommandSite(IADAddOnCommandSite pSite)
     {
         commandSite = pSite;
-        if (commandSite.LegacyRenderingEngine())
+        if (commandSite!.LegacyRenderingEngine())
             throw new InvalidOperationException("HOOPS");
     }
     public void OnShowUI(long hWnd)
@@ -29,14 +29,14 @@ public class cmd9 : IAlibreAddOnCommand
         {
             triangleOffsetX += 0.5;
             isOutOfDate = true;
-            commandSite.InvalidateCanvas();
+            commandSite!.InvalidateCanvas();
         };
         _timer.Start();
     }
     public void On3DRender()
     {
         if (!isOutOfDate) return;
-        var canvas = (IADAddOnCanvasDisplay)commandSite.Begin3DDisplay(false);
+        var canvas = (IADAddOnCanvasDisplay)commandSite!.Begin3DDisplay(false);
         float[] vertices = { -10, 0, 0, 10, 0, 0, 0, 10, 0 };
         float[] normals = { 0, 0, 1, 0, 0, 1, 0, 0, 1 };
         int[] indices = { 3, 0, 1, 2 };
@@ -67,7 +67,7 @@ public class cmd9 : IAlibreAddOnCommand
         canvas.SetSegmentTransform(dynamicSegmentId, true, ref t2);
         canvas.SetSegmentColor(dynamicSegmentId, 255, 100, 100, 255);
         canvas.DrawMesh(dynamicSegmentId, ref v, ref n, ref i);
-        commandSite.End3DDisplay();
+        commandSite!.End3DDisplay();
         isOutOfDate = false;
     }
     public void OnKeyDown(int key)
@@ -76,24 +76,24 @@ public class cmd9 : IAlibreAddOnCommand
         {
             triangleOffsetX += 5;
             isOutOfDate = true;
-            commandSite.InvalidateCanvas();
+            commandSite!.InvalidateCanvas();
         }
     }
     public void OnEscape()
     {
         _timer?.Stop();
-        commandSite.Terminate();
+        commandSite!.Terminate();
     }
     public void OnComplete()
     {
         _timer?.Stop();
         isOutOfDate = true;
-        commandSite.InvalidateCanvas();
-        commandSite.Terminate();
+        commandSite!.InvalidateCanvas();
+        commandSite!.Terminate();
     }
     public bool AddTab() => false;
-    public string TabName => null;
-    public Array Extents => null;
+    public string? TabName => null;
+    public Array? Extents => null;
     public void OnRender(int _, int __, int ___, int ____, int _____) { }
     public void OnClick(int x, int y, ADDONMouseButtons b) { }
     public void OnDoubleClick(int x, int y) { }
@@ -107,38 +107,47 @@ public class cmd9 : IAlibreAddOnCommand
     public bool IsTwoWayToggle() => false;
     bool IAlibreAddOnCommand.OnClick(int screenX, int screenY, ADDONMouseButtons buttons)
     {
+        OnClick(screenX, screenY, buttons);
         return false;
     }
     bool IAlibreAddOnCommand.OnDoubleClick(int screenX, int screenY)
     {
+        OnDoubleClick(screenX, screenY);
         return false;
     }
     bool IAlibreAddOnCommand.OnMouseDown(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        return false;
+        OnMouseDown(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseMove(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        return false;
+        OnMouseMove(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseUp(int screenX, int screenY, ADDONMouseButtons buttons)
     {
-        return false;
+        OnMouseUp(screenX, screenY, buttons);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyDown(int keycode)
     {
-        return false;
+        OnKeyDown(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnKeyUp(int keycode)
     {
-        return false;
+        OnKeyUp(keycode);
+        return true;
     }
     bool IAlibreAddOnCommand.OnEscape()
     {
-        return false;
+        OnEscape();
+        return true;
     }
     bool IAlibreAddOnCommand.OnMouseWheel(double delta)
     {
-        return false;
+        OnMouseWheel(delta);
+        return true;
     }
 }
