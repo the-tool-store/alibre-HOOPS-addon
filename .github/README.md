@@ -17,7 +17,6 @@
   - Where things live
     - `source/` holds the C# add-on project and the sample commands.
     - `documentation/` holds reference notes.
-    - `reviews/` holds dated code reviews.
   - Good to know
     - Each command refuses to run on the legacy rendering engine, because it needs HOOPS.
     - Setting the `ALIBRE_DISABLE_SKIN` environment variable to `1` stops the add-on loading, which helps if the overlay gets in your way.
