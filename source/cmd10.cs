@@ -56,7 +56,7 @@ public class cmd10 : IAlibreAddOnCommand
         Array t = transform;
         tempSegmentId = canvas.AddSubSegment(0, "TempSquareSegment");
         canvas.SetSegmentTransform(tempSegmentId, true, ref t);
-        canvas.SetSegmentColor(tempSegmentId, 0, 255, 0, 128); // Semi-transparent green
+        canvas.SetSegmentColor(tempSegmentId, 0, 255, 0, 128);
         canvas.DrawMesh(tempSegmentId, ref v, ref n, ref i);
         commandSite.End3DDisplay();
         isOutOfDate = false;

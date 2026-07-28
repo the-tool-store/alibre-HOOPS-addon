@@ -1,7 +1,7 @@
 using System;
 using System.Windows;
 using System.IO;
-using System.Globalization; 
+using System.Globalization;
 using AlibreAddOn;
 public class cmd8 : IAlibreAddOnCommand
 {
@@ -9,7 +9,7 @@ public class cmd8 : IAlibreAddOnCommand
     private bool isOutOfDate = true;
     private float[] vertices = new float[] { -5, 0, 0, 5, 0, 0, 0, 5, 0 };
     private float[] normals = new float[] { 0, 0, 1, 0, 0, 1, 0, 0, 1 };
-    private int[] displayIndices = new int[] { 3, 0, 1, 2 }; 
+    private int[] displayIndices = new int[] { 3, 0, 1, 2 };
     public IADAddOnCommandSite CommandSite
     {
         get => commandSite;
@@ -48,15 +48,15 @@ public class cmd8 : IAlibreAddOnCommand
         Array inds = displayIndices;
         long segment = canvas.AddSubSegment(0, "HOOPS_Preview_Triangle");
         canvas.SetSegmentTransform(segment, true, ref transform);
-        canvas.SetSegmentColor(segment, 255, 128, 0, 255); // Orange
+        canvas.SetSegmentColor(segment, 255, 128, 0, 255);
         canvas.DrawMesh(segment, ref verts, ref norms, ref inds);
     }
     public void OnDoubleClick(int screenX, int screenY)
     {
         var result = MessageBox.Show(
-            "Do you want to generate a real part from this mesh?", 
-            "Generate Geometry", 
-            MessageBoxButton.YesNo, 
+            "Do you want to generate a real part from this mesh?",
+            "Generate Geometry",
+            MessageBoxButton.YesNo,
             MessageBoxImage.Question);
         if (result == MessageBoxResult.Yes)
         {

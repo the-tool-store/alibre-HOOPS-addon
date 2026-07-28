@@ -49,7 +49,7 @@ public class cmd7 : IAlibreAddOnCommand
         };
         long segment = canvas.AddSubSegment(0, "HOOPS_Triangle");
         canvas.SetSegmentTransform(segment, true, ref transform);
-        canvas.SetSegmentColor(segment, 255, 128, 0, 255); // Orange
+        canvas.SetSegmentColor(segment, 255, 128, 0, 255);
         canvas.DrawMesh(segment, ref vertices, ref normals, ref indices);
         canvas.DrawPolyline(segment, ref vertices);
         commandSite.End3DDisplay();
@@ -57,7 +57,7 @@ public class cmd7 : IAlibreAddOnCommand
     public void OnClick(int screenX, int screenY, ADDONMouseButtons buttons) { }
     public void OnDoubleClick(int screenX, int screenY)
     {
-        OnEscape(); // Same behavior as Escape
+        OnEscape();
     }
     public void OnMouseDown(int screenX, int screenY, ADDONMouseButtons buttons) { }
     public void OnMouseMove(int screenX, int screenY, ADDONMouseButtons buttons) { }

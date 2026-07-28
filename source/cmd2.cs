@@ -5,8 +5,8 @@ public class cmd2 : IAlibreAddOnCommand
 {
     private IADAddOnCommandSite? _site;
     private bool _meshBuilt = false;
-    private long _meshSeg = -1;   
-    private double _scale = 1.0;  
+    private long _meshSeg = -1;
+    private double _scale = 1.0;
     public IADAddOnCommandSite CommandSite
     {
         get => _site!;
@@ -112,8 +112,8 @@ public class cmd2 : IAlibreAddOnCommand
     public bool OnDoubleClick(int x, int y) => false;
     public bool OnKeyDown(int key)
     {
-        if (key == 27) return OnEscape(); 
-        if (key == 82)                     
+        if (key == 27) return OnEscape();
+        if (key == 82)
         {
             _meshBuilt = false;
         }

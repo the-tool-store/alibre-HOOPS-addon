@@ -14,10 +14,10 @@ public class cmd12 : IAlibreAddOnCommand
     {
         nodes = new float[,]
         {
-            { 0, 0, 0 },   
-            { 10, 0, 0 },  
-            { 5, 8, 0 },   
-            { 15, 8, 0 }   
+            { 0, 0, 0 },
+            { 10, 0, 0 },
+            { 5, 8, 0 },
+            { 15, 8, 0 }
         };
         bars = new int[,]
         {
@@ -72,7 +72,7 @@ public class cmd12 : IAlibreAddOnCommand
         if (wireframeSegmentId != -1)
             canvas.DeleteSegment(wireframeSegmentId);
         wireframeSegmentId = canvas.AddSubSegment(0, "TrussWireframeSegment");
-    double[] transform = { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 }; 
+    double[] transform = { 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0 };
     Array t = transform;
     canvas.SetSegmentTransform(wireframeSegmentId, true, ref t);
         canvas.SetSegmentColor(wireframeSegmentId, 0, 0, 0, 255);         for (int i = 0; i < bars.GetLength(0); i++)
@@ -116,7 +116,7 @@ public class cmd12 : IAlibreAddOnCommand
         {
             selectedNode = nearest.Value;
             isDragging = true;
-            isOutOfDate = true; 
+            isOutOfDate = true;
             commandSite.InvalidateCanvas();
         }
         return true;
@@ -132,7 +132,7 @@ public class cmd12 : IAlibreAddOnCommand
             nodes[selectedNode.Value, 0] = (float)modelX;
             nodes[selectedNode.Value, 1] = (float)modelY;
             isOutOfDate = true;
-            commandSite.InvalidateCanvas(); 
+            commandSite.InvalidateCanvas();
         }
         return true;
     }
@@ -142,7 +142,7 @@ public class cmd12 : IAlibreAddOnCommand
         {
             isDragging = false;
             selectedNode = null;
-            isOutOfDate = true; 
+            isOutOfDate = true;
             commandSite.InvalidateCanvas();
         }
         return true;
