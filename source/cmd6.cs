@@ -67,7 +67,7 @@ public class cmd6 : IAlibreAddOnCommand
         _timer?.Stop();
         isOutOfDate = true;
         commandSite.InvalidateCanvas();
-        commandSite.Terminate(); 
+        commandSite.Terminate();
     }
     public void OnEscape()
     {

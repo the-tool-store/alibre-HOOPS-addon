@@ -35,10 +35,10 @@ public class cmd11 : IAlibreAddOnCommand
             canvas.DeleteSegment(wireframeSegmentId);
         double[,] nodes = new double[,]
         {
-            { 0, 0, 0 },    // Node 0
-            { 10, 0, 0 },   // Node 1
-            { 5, 8, 0 },    // Node 2
-            { 15, 8, 0 }    // Node 3
+            { 0, 0, 0 },
+            { 10, 0, 0 },
+            { 5, 8, 0 },
+            { 15, 8, 0 }
         };
         int[,] bars = new int[,]
         {
@@ -57,7 +57,7 @@ public class cmd11 : IAlibreAddOnCommand
         };
         Array t = transform;
         canvas.SetSegmentTransform(wireframeSegmentId, true, ref t);
-        canvas.SetSegmentColor(wireframeSegmentId, 0, 0, 0, 255); // Black lines
+        canvas.SetSegmentColor(wireframeSegmentId, 0, 0, 0, 255);
         for (int i = 0; i < bars.GetLength(0); i++)
         {
             int n1 = bars[i, 0];

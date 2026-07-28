@@ -66,7 +66,7 @@ public class cmd4 : IAlibreAddOnCommand
     }
     public void OnKeyDown(int key)
     {
-        if (key == 39) // VK_RIGHT
+        if (key == 39)
         {
             triangleOffsetX += 5;
             isOutOfDate = true;

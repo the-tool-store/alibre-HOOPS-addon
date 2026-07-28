@@ -49,7 +49,7 @@ public class cmd5 : IAlibreAddOnCommand
             1, 0, 0,
             0, 1, 0,
             0, 0, 1,
-            -50, 0, 0 // offset left to visualize separation
+            -50, 0, 0
         };
         Array t1 = staticTransform;
         staticSegmentId = canvas.AddSubSegment(0, "StaticTriangleSegment");
@@ -72,7 +72,7 @@ public class cmd5 : IAlibreAddOnCommand
     }
     public void OnKeyDown(int key)
     {
-        if (key == 39) // VK_RIGHT
+        if (key == 39)
         {
             triangleOffsetX += 5;
             isOutOfDate = true;

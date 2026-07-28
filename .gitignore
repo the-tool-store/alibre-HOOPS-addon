@@ -47,3 +47,8 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+# Developer notes extracted from source comments; not committed.
+documentation/developer/
+
+# Code reviews are private developer data; not committed.
+reviews/
